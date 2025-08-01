@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano Nutricional Fitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        
+        .meal-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+        }
+        
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .morning {
+            border-left-color: #f59e0b;
+            background: linear-gradient(to right, #fef3c7, #ffffff);
+        }
+        
+        .afternoon {
+            border-left-color: #10b981;
+            background: linear-gradient(to right, #d1fae5, #ffffff);
+        }
+        
+        .evening {
+            border-left-color: #8b5cf6;
+            background: linear-gradient(to right, #ede9fe, #ffffff);
+        }
+        
+        .night {
+            border-left-color: #64748b;
+            background: linear-gradient(to right, #e2e8f0, #ffffff);
+        }
+        
+        .water-tracker {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .food-item {
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .food-item:before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+        
+        .swap-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .avoid-badge {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Plano Nutricional Fitness</h1>
+            <p class="text-lg text-gray-600">Sua jornada para uma alimentação saudável e equilibrada</p>
+            <div class="mt-6 flex justify-center space-x-4">
+                <span class="px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-medium">
+                    <i class="fas fa-dumbbell mr-2"></i>Treino + Nutrição
+                </span>
+                <span class="px-4 py-2 rounded-full bg-green-100 text-green-800 text-sm font-medium">
+                    <i class="fas fa-clock mr-2"></i>Plano Diário
+                </span>
+            </div>
+        </header>
+
+        <div class="mb-8">
+            <div class="water-tracker rounded-xl p-6 shadow-md mb-8">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                    <i class="fas fa-tint mr-3 text-blue-500"></i> Hidratação Diária
+                </h2>
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <p class="text-gray-700 mb-2">Meta: 3.5L de água</p>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-blue-500 h-4 rounded-full" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <button class="ml-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center">
+                        <i class="fas fa-plus mr-2"></i> Registrar
+                    </button>
+                </div>
+                <div class="mt-4 grid grid-cols-5 gap-2">
+                    <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                        <div class="w-10 h-10 mx-auto mb-1 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-glass-water text-blue-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-600">250ml</span>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                        <div class="w-10 h-10 mx-auto mb-1 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-glass-water text-blue-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-600">500ml</span>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                        <div class="w-10 h-10 mx-auto mb-1 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-glass-water text-blue-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-600">1L</span>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                        <div class="w-10 h-10 mx-auto mb-1 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-mug-hot text-blue-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-600">Chá</span>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                        <div class="w-10 h-10 mx-auto mb-1 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-wine-bottle text-blue-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-600">Garrafa</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex overflow-x-auto pb-2 mb-6">
+                <button class="tab-active px-6 py-2 font-medium text-sm whitespace-nowrap">Dia Completo</button>
+                <button class="px-6 py-2 font-medium text-gray-500 text-sm whitespace-nowrap">Manhã</button>
+                <button class="px-6 py-2 font-medium text-gray-500 text-sm whitespace-nowrap">Tarde</button>
+                <button class="px-6 py-2 font-medium text-gray-500 text-sm whitespace-nowrap">Noite</button>
+                <button class="px-6 py-2 font-medium text-gray-500 text-sm whitespace-nowrap">Substituições</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Manhã -->
+                <div class="meal-card morning rounded-xl p-6 shadow-md">
+                    <div class="flex items-start justify-between mb-4">
+                        <h2 class="text-2xl font-semibold text-gray-800">
+                            <i class="fas fa-sun mr-2 text-yellow-500"></i> Manhã
+                        </h2>
+                        <span class="bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full">06:00 - 12:00</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-fire mr-2 text-orange-500"></i> Ao acordar
+                            </h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="food-item">Treinar em jejum (se possível)</li>
+                                <li class="food-item">Uma banana com canela</li>
+                                <li class="food-item">Bolacha de arroz integral + 1 colher de doce de leite</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-coffee mr-2 text-amber-700"></i> Café da manhã
+                            </h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="food-item">2 fatias de pão integral OU pão de sal + (2 ovos ou 50g de frango desfiado + 1 colher de requeijão light) + café sem açúcar</li>
+                                <li class="food-item">Shake proteico: 200ml leite + 30g whey + morango + 2 colheres de aveia</li>
+                                <li class="food-item">30g whey + ½ mamão + 2 colheres de aveia + 10g castanha</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-apple-alt mr-2 text-red-400"></i> Lanche da manhã (opcional)
+                            </h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="food-item">Iogurte zero gordura 150g + 1 colher de chia</li>
+                                <li class="food-item">Porção de frutas (morango, ameixa, melão, laranja, maçã)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm text-blue-800 flex items-center">
+                                <i class="fas fa-check-circle mr-2 text-blue-500"></i>
+                                <span>Meta matinal: 1.5L de água consumidos</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tarde -->
+                <div class="meal-card afternoon rounded-xl p-6 shadow-md">
+                    <div class="flex items-start justify-between mb-4">
+                        <h2 class="text-2xl font-semibold text-gray-800">
+                            <i class="fas fa-sun mr-2 text-green-500"></i> Tarde
+                        </h2>
+                        <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">12:00 - 18:00</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-utensils mr-2 text-green-600"></i> Almoço
+                            </h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="food-item">3 colheres de arroz integral OU 140g batata inglesa OU 110g batata doce</li>
+                                <li class="food-item">1 concha pequena de feijão (opcional)</li>
+                                <li class="food-item">100-120g carne magra (frango, peixe, carne moída, fígado)</li>
+                                <li class="food-item">Verduras e salada à vontade + fio de azeite</li>
+                                <li class="food-item">Evitar líquidos durante a refeição</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-cookie-bite mr-2 text-amber-500"></i> Lanche da tarde
+                            </h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="food-item">30g whey com água + 1 fruta (maçã, pera, mamão, morango)</li>
+                                <li class="food-item">120ml iogurte + 1 colher chia + 30g whey</li>
+                                <li class="food-item">Torradinha + requeijão light + 30g whey com água/leite</li>
+                                <li class="food-item">Omelete: 1 ovo + 2 claras + 1 colher linhaça</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <p class="text-sm text-green-800 flex items-center">
+                                <i class="fas fa-check-circle mr-2 text-green-500"></i>
+                                <span>Meta vespertina: 2L de água consumidos até 18h</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Noite -->
+                <div class="meal-card evening rounded-xl p-6 shadow-md">
+                    <div class="flex items-start justify-between mb-4">
+                        <h2 class="text-2xl font-semibold text-gray-800">
+                            <i class="fas fa-moon mr-2 text-purple-500"></i> Noite
+                        </h2>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-3 py-1 rounded-full">18:00 - 22:00</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-home mr-2 text-blue-400"></i> Após trabalho
+                            </h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="food-item">Porção de fruta</li>
+                                <li class="food-item">Iogurte + frutas + 1 colher chia</li>
+                                <li class="food-item">Salada de frutas</li>
+                                <li class="food-item">Torradinha + creme de ricota/cottage</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                                <i class="fas fa-dinner mr-2 text-indigo-500"></i> Jantar
+                            </h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="food-item">Repetir o almoço</li>
+                                <li class="food-item">Omelete: 2 ovos + 50g frango + salada</li>
+                                <li class="food-item">Rap 10 fit + 70g frango/carne + salada</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ceia -->
+                <div class="meal-card night rounded-xl p-6 shadow-md">
+                    <div class="flex items-start justify-between mb-4">
+                        <h2 class="text-2xl font-semibold text-gray-800">
+                            <i class="fas fa-bed mr-2 text-gray-500"></i> Ceia
+                        </h2>
+                        <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">22:00+ (opcional)</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="food-item">Iogurte zero lactose + 1 fruta</li>
+                            <li class="food-item">Gelatina zero à vontade (pode colocar frutas)</li>
+                        </ul>
+                        
+                        <div class="bg-indigo-50 p-3 rounded-lg">
+                            <p class="text-sm text-indigo-800 flex items-center">
+                                <i class="fas fa-mug-hot mr-2 text-indigo-500"></i>
+                                <span>Chás recomendados: camomila, hortelã, hibisco (sem cafeína)</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Substituições e Orientações -->
+        <div class="mt-12 grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl p-6 shadow-md">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-exchange-alt mr-3 text-blue-500"></i> Substituições Obrigatórias
+                </h2>
+                
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <span class="swap-badge text-xs font-medium px-2 py-1 rounded mr-3">TROCA</span>
+                        <p class="text-gray-700">Cerveja → Ultra</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="swap-badge text-xs font-medium px-2 py-1 rounded mr-3">TROCA</span>
+                        <p class="text-gray-700">Batata frita → Bem Brasil na Air Fryer</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="swap-badge text-xs font-medium px-2 py-1 rounded mr-3">TROCA</span>
+                        <p class="text-gray-700">Creme de leite → Molho 3 queijos</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="swap-badge text-xs font-medium px-2 py-1 rounded mr-3">TROCA</span>
+                        <p class="text-gray-700">Atum ralado → Atum sólido natural</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="swap-badge text-xs font-medium px-2 py-1 rounded mr-3">TROCA</span>
+                        <p class="text-gray-700">Massa de tomate → Extrato de tomate</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="swap-badge text-xs font-medium px-2 py-1 rounded mr-3">TROCA</span>
+                        <p class="text-gray-700">Suco → Refrigerante zero</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="swap-badge text-xs font-medium px-2 py-1 rounded mr-3">TROCA</span>
+                        <p class="text-gray-700">Maionese → Maionese light</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-md">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-3 text-red-500"></i> Orientações Finais
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                            <span class="avoid-badge text-xs font-medium px-2 py-1 rounded mr-2">EVITAR</span>
+                            Não consumir:
+                        </h3>
+                        <p class="text-gray-600 ml-8">Óleo de soja, manteiga, margarina, açúcar</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-medium text-gray-700 mb-2 flex items-center">
+                            <span class="avoid-badge text-xs font-medium px-2 py-1 rounded mr-2">EVITAR</span>
+                            Evitar:
+                        </h3>
+                        <p class="text-gray-600 ml-8">Bolachas e produtos industrializados</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-medium text-gray-700 mb-2">Petiscos para finais de semana:</h3>
+                        <p class="text-gray-600 ml-4">Azeitona verde, palmito, cebolinha em conserva</p>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-3 rounded-lg">
+                        <p class="text-sm text-pink-800 flex items-center">
+                            <i class="fas fa-smile-wink mr-2 text-pink-500"></i>
+                            <span>Vontade de doce? Escolher porções pequenas como Baton, Bombom, Trento (emergências kkk)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Plano nutricional personalizado - Atualizado em <span id="current-date"></span></p>
+            <p class="mt-2">Consulte seu nutricionista para ajustes individuais</p>
+        </footer>
+    </div>
+
+    <script>
+        // Atualiza a data atual no footer
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR');
+        
+        // Simples sistema de tabs
+        const tabs = document.querySelectorAll('.flex button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('tab-active', 'text-blue-600'));
+                tabs.forEach(t => t.classList.add('text-gray-500'));
+                tab.classList.add('tab-active', 'text-blue-600');
+                tab.classList.remove('text-gray-500');
+                
+                // Aqui você implementaria a lógica para mostrar o conteúdo da tab selecionada
+                // Por simplicidade, estamos apenas mudando o estilo da tab neste exemplo
+            });
+        });
+    </script>
+</body>
+</html>
